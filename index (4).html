@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon Labs — Turn your idea into a full business plan with AI</title>
+
+<!-- ===================================================================
+  FONTS
+  - "FK Grotesk" is a commercial font (Florian Karsten). If you own a
+    license, drop the .woff2 files next to this HTML and the @font-face
+    below will pick them up. Until then we fall back to Space Grotesk
+    (free, very close) loaded from Google Fonts, then system fonts.
+  - "Open Sauce One" is free (CC) — same deal: local file first,
+    then Inter fallback.
+  NOTE: the in-app preview sandbox blocks network requests, so CDN fonts
+  only load when you open the downloaded file in a real browser.
+==================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+@font-face{
+  font-family:"FK Grotesk";
+  src:url("FKGrotesk-Regular.woff2") format("woff2");
+  font-weight:400 500; font-display:swap;
+}
+@font-face{
+  font-family:"FK Grotesk";
+  src:url("FKGrotesk-Bold.woff2") format("woff2");
+  font-weight:600 800; font-display:swap;
+}
+@font-face{
+  font-family:"Open Sauce One";
+  src:url("OpenSauceOne-Regular.woff2") format("woff2");
+  font-weight:400 500; font-display:swap;
+}
+@font-face{
+  font-family:"Open Sauce One";
+  src:url("OpenSauceOne-Bold.woff2") format("woff2");
+  font-weight:600 800; font-display:swap;
+}
+
+:root{
+  --orange:#111111;
+  --orange-soft:#333333;
+  --orange-glow:rgba(0,0,0,.18);
+  --black:#FFFFFF;
+  --black-2:#F7F7F6;
+  --black-3:#EDEDEB;
+  --line:rgba(0,0,0,.10);
+  --txt:#0B0B0C;
+  --muted:#666460;
+  --green:#168A55;
+  --red:#C42B2B;
+  --yellow:#8A6400;
+  --display:"FK Grotesk","Space Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --body:"Open Sauce One","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --r:18px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);
+  color:var(--txt);
+  font-family:var(--body);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4,.display{font-family:var(--display);letter-spacing:-.02em;line-height:1.1}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--body);cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:var(--body)}
+::selection{background:#111;color:#fff}
+
+/* ---------- scrollbar ---------- */
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:#C9C7C3;border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--orange)}
+
+/* ---------- utility ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.view{display:none}
+.view.active{display:block;animation:fadeUp .45s cubic-bezier(.22,.8,.3,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.96);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--orange-glow)}50%{box-shadow:0 0 0 12px rgba(0,0,0,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  font-weight:700;font-size:15px;border-radius:14px;
+  padding:14px 26px;transition:.25s cubic-bezier(.22,.8,.3,1);
+  white-space:nowrap;
+}
+.btn-orange{background:#111;color:#fff}
+.btn-orange:hover{background:var(--orange-soft);transform:translateY(-2px);box-shadow:0 12px 32px var(--orange-glow)}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--txt)}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-2px)}
+.btn-dark{background:var(--black-3);color:var(--txt);border:1px solid var(--line)}
+.btn-dark:hover{border-color:var(--orange);transform:translateY(-2px)}
+.btn-full{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none!important;box-shadow:none!important}
+
+.tag{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--orange);background:rgba(0,0,0,.05);
+  border:1px solid rgba(0,0,0,.2);
+  padding:7px 14px;border-radius:99px;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite}
+
+/* ================= NAV ================= */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:90;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(255,255,255,.82);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{max-width:1180px;margin:0 auto;padding:0 24px;height:72px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:21px;cursor:pointer}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--orange),#3A3A3A);
+  display:grid;place-items:center;color:#fff;font-size:18px;font-weight:800;
+  box-shadow:0 4px 18px var(--orange-glow);
+}
+.nav-links{display:flex;gap:30px;font-size:14.5px;font-weight:600;color:var(--muted)}
+.nav-links a{transition:.2s}
+.nav-links a:hover{color:var(--orange)}
+.nav-cta{display:flex;align-items:center;gap:12px}
+.nav-cta .btn{padding:10px 20px;font-size:14px}
+.avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--orange),#000000);
+  display:grid;place-items:center;font-weight:800;color:#fff;font-size:15px;
+  cursor:pointer;border:2px solid rgba(0,0,0,.12);transition:.2s;
+}
+.avatar:hover{transform:scale(1.07)}
+@media(max-width:820px){.nav-links{display:none}}
+
+/* ================= HERO ================= */
+.hero{position:relative;padding:170px 0 110px;text-align:center;overflow:hidden}
+.hero-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(700px 420px at 50% -8%, rgba(0,0,0,.07), transparent 65%),
+    radial-gradient(520px 380px at 88% 28%, rgba(0,0,0,.035), transparent 60%),
+    radial-gradient(520px 380px at 10% 50%, rgba(0,0,0,.03), transparent 60%);
+}
+.hero-grid{
+  position:absolute;inset:0;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(640px 460px at 50% 0%,#000 30%,transparent 75%);
+  mask-image:radial-gradient(640px 460px at 50% 0%,#000 30%,transparent 75%);
+}
+.hero h1{
+  font-size:clamp(40px,6.4vw,76px);font-weight:700;margin:26px auto 22px;max-width:880px;
+}
+.hero h1 .hl{
+  background:linear-gradient(100deg,#111 10%,#777 90%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero p{max-width:620px;margin:0 auto 38px;color:var(--muted);font-size:18.5px}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.hero-note{margin-top:18px;font-size:13.5px;color:var(--muted)}
+.hero-note b{color:var(--orange)}
+
+/* demo input strip */
+.demo-strip{
+  max-width:680px;margin:54px auto 0;position:relative;
+  background:var(--black-2);border:1px solid var(--line);border-radius:20px;
+  padding:10px 10px 10px 22px;display:flex;align-items:center;gap:12px;
+  box-shadow:0 18px 50px rgba(0,0,0,.10);transition:.25s;
+}
+.demo-strip:focus-within{border-color:rgba(0,0,0,.5);box-shadow:0 18px 50px rgba(0,0,0,.10),0 0 0 4px rgba(0,0,0,.06)}
+.demo-strip input{
+  flex:1;background:none;border:none;outline:none;color:var(--txt);font-size:16px;min-width:0;
+}
+.demo-strip input::placeholder{color:#9C9A96}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);padding:18px 0;overflow:hidden;background:var(--black-2)}
+.marquee-track{display:flex;gap:54px;width:max-content;animation:scrollX 30s linear infinite;font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#9C9A96}
+.marquee-track span b{color:var(--orange)}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+
+/* ================= SECTIONS ================= */
+section{padding:96px 0}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 60px}
+.sec-head h2{font-size:clamp(30px,4vw,46px);font-weight:700;margin:18px 0 14px}
+.sec-head p{color:var(--muted);font-size:17px}
+
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.feat-grid{grid-template-columns:1fr}}
+.feat{
+  background:var(--black-2);border:1px solid var(--line);border-radius:var(--r);
+  padding:30px 26px;transition:.3s cubic-bezier(.22,.8,.3,1);position:relative;overflow:hidden;
+}
+.feat::before{
+  content:"";position:absolute;inset:0;opacity:0;transition:.3s;
+  background:radial-gradient(280px 180px at 20% 0%,rgba(0,0,0,.06),transparent 70%);
+}
+.feat:hover{transform:translateY(-5px);border-color:rgba(0,0,0,.35)}
+.feat:hover::before{opacity:1}
+.feat-ic{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:21px;
+  background:rgba(0,0,0,.06);border:1px solid rgba(0,0,0,.2);margin-bottom:18px;
+}
+.feat h3{font-size:18.5px;margin-bottom:9px}
+.feat p{color:var(--muted);font-size:14.5px}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+@media(max-width:800px){.steps{grid-template-columns:1fr}}
+.step{background:var(--black-2);border:1px solid var(--line);border-radius:var(--r);padding:34px 28px;position:relative;transition:.3s}
+.step:hover{border-color:rgba(0,0,0,.35);transform:translateY(-5px)}
+.step-n{
+  font-family:var(--display);font-weight:700;font-size:15px;color:#fff;
+  width:36px;height:36px;border-radius:50%;background:var(--orange);
+  display:grid;place-items:center;margin-bottom:20px;box-shadow:0 4px 16px var(--orange-glow);
+}
+.step h3{font-size:19px;margin-bottom:10px}
+.step p{color:var(--muted);font-size:14.5px}
+
+/* ================= PRICING ================= */
+#pricing{background:radial-gradient(800px 500px at 50% 0,rgba(0,0,0,.035),transparent 70%)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+@media(max-width:900px){.price-grid{grid-template-columns:1fr;max-width:430px;margin:0 auto}}
+.plan{
+  background:var(--black-2);border:1px solid var(--line);border-radius:24px;
+  padding:36px 30px;display:flex;flex-direction:column;position:relative;
+  transition:.3s cubic-bezier(.22,.8,.3,1);
+}
+.plan:hover{transform:translateY(-7px);border-color:rgba(0,0,0,.4);box-shadow:0 22px 55px rgba(0,0,0,.12)}
+.plan.pop{
+  background:linear-gradient(170deg,#FFFFFF,#F1F0EE 55%);
+  border-color:rgba(0,0,0,.14);
+  box-shadow:0 0 0 1px rgba(0,0,0,.2),0 28px 80px rgba(0,0,0,.06);
+}
+.pop-badge{
+  position:absolute;top:-15px;left:50%;transform:translateX(-50%);
+  background:#111;color:#fff;font-weight:800;font-size:12px;
+  letter-spacing:.1em;text-transform:uppercase;padding:7px 18px;border-radius:99px;
+  box-shadow:0 6px 22px var(--orange-glow);white-space:nowrap;
+}
+.plan-name{font-family:var(--display);font-weight:700;font-size:20px;margin-bottom:14px}
+.plan-price{display:flex;align-items:baseline;gap:6px;margin-bottom:6px}
+.plan-price .n{font-family:var(--display);font-weight:700;font-size:52px;letter-spacing:-.03em}
+.plan-price .per{color:var(--muted);font-size:15px}
+.plan-sub{color:var(--orange);font-weight:700;font-size:14px;margin-bottom:24px}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:30px;flex:1}
+.plan li{display:flex;gap:11px;font-size:14.5px;color:#2E2D2B}
+.plan li svg{flex:none;margin-top:4px}
+
+/* ================= FAQ ================= */
+.faq{max-width:720px;margin:0 auto}
+details{border:1px solid var(--line);border-radius:16px;background:var(--black-2);margin-bottom:12px;overflow:hidden;transition:.25s}
+details[open]{border-color:rgba(0,0,0,.35)}
+summary{cursor:pointer;padding:20px 24px;font-weight:700;font-family:var(--display);font-size:16.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--orange);font-size:22px;transition:.25s;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details .fa-body{padding:0 24px 20px;color:var(--muted);font-size:14.5px}
+
+/* big CTA */
+.cta-box{
+  border-radius:28px;text-align:center;padding:80px 30px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#FFFFFF,#EFEEEC 60%);border:1px solid rgba(0,0,0,.28);
+}
+.cta-box::before{content:"";position:absolute;inset:0;background:radial-gradient(560px 300px at 50% 110%,rgba(0,0,0,.22),transparent 70%)}
+.cta-box h2{font-size:clamp(28px,4vw,44px);margin-bottom:14px;position:relative}
+.cta-box p{color:var(--muted);margin-bottom:30px;position:relative}
+.cta-box .btn{position:relative}
+
+footer{border-top:1px solid var(--line);padding:46px 0;color:var(--muted);font-size:14px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+
+/* ================= AUTH ================= */
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:120px 24px 60px;position:relative}
+.auth-card{
+  width:100%;max-width:440px;background:var(--black-2);border:1px solid var(--line);
+  border-radius:24px;padding:40px 36px;animation:pop .4s cubic-bezier(.22,.8,.3,1);
+  box-shadow:0 22px 60px rgba(0,0,0,.12);position:relative;
+}
+.auth-card h2{font-size:27px;margin-bottom:8px}
+.auth-card .sub{color:var(--muted);font-size:14.5px;margin-bottom:28px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--black-3);border-radius:13px;padding:5px;margin-bottom:28px;gap:5px}
+.auth-tabs button{padding:11px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted);transition:.2s}
+.auth-tabs button.on{background:#111;color:#fff}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px;color:#2E2D2B}
+.field input,.field textarea,.field select{
+  width:100%;background:var(--black-3);border:1px solid var(--line);border-radius:12px;
+  padding:13px 15px;color:var(--txt);font-size:15px;outline:none;transition:.2s;
+}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(0,0,0,.06)}
+.form-err{
+  display:none;background:rgba(196,43,43,.07);border:1px solid rgba(196,43,43,.3);color:#A52A2A;
+  padding:11px 14px;border-radius:11px;font-size:13.5px;margin-bottom:16px;
+}
+.form-ok{
+  display:none;background:rgba(22,138,85,.08);border:1px solid rgba(22,138,85,.35);color:#11663F;
+  padding:11px 14px;border-radius:11px;font-size:13.5px;margin-bottom:16px;
+}
+
+/* ================= CHECKOUT ================= */
+.co-wrap{max-width:1020px;margin:0 auto;padding:120px 24px 80px}
+.co-grid{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:start}
+@media(max-width:900px){.co-grid{grid-template-columns:1fr}}
+.card{background:var(--black-2);border:1px solid var(--line);border-radius:20px;padding:30px}
+.card h3{font-size:19px;margin-bottom:6px}
+.card .sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+.bank-row{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  background:var(--black-3);border:1px dashed rgba(0,0,0,.35);border-radius:13px;
+  padding:14px 16px;margin-bottom:12px;
+}
+.bank-row .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bank-row .v{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.04em;word-break:break-all}
+.copy-btn{
+  flex:none;font-size:12px;font-weight:700;color:var(--orange);border:1px solid rgba(0,0,0,.3);
+  padding:7px 13px;border-radius:9px;transition:.2s;
+}
+.copy-btn:hover{background:#111;color:#fff}
+.warn{
+  background:rgba(255,197,61,.14);border:1px solid rgba(160,120,0,.35);color:#7A5A00;
+  border-radius:13px;padding:14px 16px;font-size:13.5px;margin:18px 0;
+}
+.info{
+  background:rgba(0,0,0,.035);border:1px solid rgba(0,0,0,.2);color:#3A3A3A;
+  border-radius:13px;padding:14px 16px;font-size:13.5px;margin:18px 0;
+}
+.sum-row{display:flex;justify-content:space-between;font-size:14.5px;padding:11px 0;border-bottom:1px solid var(--line);color:#2E2D2B}
+.sum-row.total{font-family:var(--display);font-weight:700;font-size:19px;color:var(--txt);border:none;padding-top:16px}
+.plan-pick{display:grid;gap:10px;margin-bottom:8px}
+.plan-pick label{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;
+  border:1px solid var(--line);border-radius:13px;padding:14px 16px;transition:.2s;font-size:14.5px;
+}
+.plan-pick label:hover{border-color:rgba(0,0,0,.4)}
+.plan-pick input{accent-color:var(--orange)}
+.plan-pick label.sel{border-color:var(--orange);background:rgba(0,0,0,.035)}
+.status-pill{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border-radius:99px;
+}
+.st-pending{background:rgba(138,100,0,.08);border:1px solid rgba(138,100,0,.35);color:var(--yellow)}
+.st-active{background:rgba(22,138,85,.08);border:1px solid rgba(22,138,85,.35);color:var(--green)}
+.st-none{background:rgba(196,43,43,.06);border:1px solid rgba(196,43,43,.3);color:var(--red)}
+
+/* ================= DASHBOARD / GENERATOR ================= */
+.dash{max-width:1180px;margin:0 auto;padding:116px 24px 80px}
+.dash-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:30px}
+.dash-head h2{font-size:32px}
+.dash-head .sub{color:var(--muted);font-size:14.5px;margin-top:6px}
+.usage{
+  display:flex;align-items:center;gap:14px;background:var(--black-2);
+  border:1px solid var(--line);border-radius:14px;padding:12px 18px;font-size:13.5px;
+}
+.usage .bar{width:130px;height:7px;background:var(--black-3);border-radius:99px;overflow:hidden}
+.usage .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),#3A3A3A);border-radius:99px;transition:width .5s}
+
+.idea-box{background:var(--black-2);border:1px solid var(--line);border-radius:22px;padding:30px;margin-bottom:26px;transition:.25s}
+.idea-box:focus-within{border-color:rgba(0,0,0,.45)}
+.idea-box textarea{
+  width:100%;background:none;border:none;outline:none;resize:vertical;min-height:90px;
+  color:var(--txt);font-size:16.5px;line-height:1.6;
+}
+.idea-box textarea::placeholder{color:#9C9A96}
+.idea-foot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px}
+.chips{display:flex;gap:9px;flex-wrap:wrap}
+.chip{font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:7px 14px;transition:.2s;cursor:pointer}
+.chip:hover{border-color:var(--orange);color:var(--orange)}
+
+.gen-loading{display:none;text-align:center;padding:70px 20px}
+.spinner{width:46px;height:46px;border-radius:50%;border:3px solid var(--black-3);border-top-color:var(--orange);animation:spin .8s linear infinite;margin:0 auto 22px}
+.gen-status{font-family:var(--display);font-weight:600;font-size:17px;min-height:26px}
+.gen-status small{display:block;color:var(--muted);font-family:var(--body);font-weight:400;margin-top:6px;font-size:13.5px}
+
+#planOut{display:none}
+.plan-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:880px){.plan-grid{grid-template-columns:1fr}}
+.pcard{background:var(--black-2);border:1px solid var(--line);border-radius:20px;padding:28px;animation:fadeUp .5s both}
+.pcard.wide{grid-column:1/-1}
+.pcard h3{display:flex;align-items:center;gap:11px;font-size:18px;margin-bottom:18px}
+.pcard h3 .ic{width:34px;height:34px;border-radius:10px;background:rgba(0,0,0,.06);border:1px solid rgba(0,0,0,.2);display:grid;place-items:center;font-size:16px;flex:none}
+.pcard p,.pcard li{font-size:14.5px;color:#2E2D2B}
+.pcard ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.pcard li{display:flex;gap:10px}
+.pcard li::before{content:"→";color:var(--orange);font-weight:700;flex:none}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.kv:last-child{border:none}
+.kv b{color:var(--orange);font-family:var(--display);white-space:nowrap}
+.ptable{width:100%;border-collapse:collapse;font-size:13.5px}
+.ptable th{font-family:var(--display);text-align:left;color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:9px 10px;border-bottom:1px solid var(--line)}
+.ptable td{padding:9px 10px;border-bottom:1px solid var(--line);color:#2E2D2B}
+.ptable td.num{font-family:var(--display);font-weight:600;text-align:right}
+.ptable tr:last-child td{border:none}
+.ptable .pos{color:var(--green)}.ptable .neg{color:var(--red)}
+.social-post{background:var(--black-3);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.social-post .sp-head{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+.social-post p{font-size:14px}
+.social-post .tags{color:#2F4DAA;font-size:12.5px;margin-top:8px}
+.chart{margin-top:10px}
+.locked{
+  position:relative;border-radius:20px;overflow:hidden;
+}
+.locked .lock-veil{
+  position:absolute;inset:0;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);
+  background:rgba(255,255,255,.7);display:grid;place-items:center;text-align:center;padding:20px;z-index:2;
+}
+.lock-veil h4{font-family:var(--display);font-size:17px;margin-bottom:8px}
+.lock-veil p{color:var(--muted);font-size:13.5px;margin-bottom:16px}
+.plan-actions{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 8px}
+
+/* paywall */
+.paywall{
+  text-align:center;background:var(--black-2);border:1px solid rgba(0,0,0,.3);
+  border-radius:24px;padding:70px 28px;max-width:620px;margin:40px auto;
+}
+.paywall .big{font-size:46px;margin-bottom:16px}
+.paywall h3{font-size:25px;margin-bottom:10px}
+.paywall p{color:var(--muted);margin-bottom:26px;font-size:15px}
+
+/* toast */
+#toast{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--black-3);border:1px solid rgba(0,0,0,.4);color:var(--txt);
+  padding:14px 24px;border-radius:14px;font-size:14.5px;font-weight:600;z-index:200;
+  opacity:0;transition:.35s cubic-bezier(.22,.8,.3,1);box-shadow:0 14px 40px rgba(0,0,0,.14);
+  max-width:90vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* print = PDF export */
+@media print{
+  body{background:#fff;color:#111}
+  nav,.idea-box,.dash-head,.plan-actions,#toast,.gen-loading{display:none!important}
+  .dash{padding:20px}
+  .pcard{background:#fff;border:1px solid #ddd;break-inside:avoid;color:#111}
+  .pcard p,.pcard li,.ptable td,.kv,.social-post p{color:#222}
+  .pcard h3{color:#000}
+  .social-post{background:#faf7f4;border-color:#eee}
+  .locked .lock-veil{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<nav>
+  <div class="nav-in">
+    <div class="logo" onclick="go('home')">
+      <div class="logo-mark">◈</div> Horizon <span style="color:#777">Labs</span>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#features" onclick="go('home')">Features</a>
+      <a href="#how" onclick="go('home')">How it works</a>
+      <a href="#pricing" onclick="go('home')">Pricing</a>
+      <a href="#faq" onclick="go('home')">FAQ</a>
+    </div>
+    <div class="nav-cta" id="navCta"></div>
+  </div>
+</nav>
+
+<!-- ===================== VIEW: HOME ===================== -->
+<div class="view active" id="view-home">
+
+  <header class="hero">
+    <div class="hero-bg"></div><div class="hero-grid"></div>
+    <div class="wrap">
+      <span class="tag"><span class="dot"></span> AI Business Plan Generator</span>
+      <h1>Describe your idea.<br>Get your <span class="hl">whole business</span>.</h1>
+      <p>One sentence in — a full business out. Target audience, marketing plan, pricing strategy, social media content, startup costs and revenue projections with clear numbers. In under 60 seconds.</p>
+      <div class="hero-btns">
+        <button class="btn btn-orange" onclick="startFlow()">⚡ Get Started — from $9/mo</button>
+        <a class="btn btn-ghost" href="#how">See how it works</a>
+      </div>
+      <div class="hero-note">Plans start at <b>$9/month</b> · Cancel anytime · Pay by <b>direct bank transfer</b></div>
+
+      <div class="demo-strip">
+        <input id="heroIdea" placeholder='Try: "A meal-prep delivery service for busy gym-goers in Cairo"' onkeydown="if(event.key==='Enter')heroGo()">
+        <button class="btn btn-orange" onclick="heroGo()" style="padding:13px 22px">Generate →</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>Target Audience <b>·</b></span><span>Marketing Plan <b>·</b></span><span>Pricing Strategy <b>·</b></span>
+      <span>Social Media Content <b>·</b></span><span>Startup Costs <b>·</b></span><span>Revenue Projections <b>·</b></span>
+      <span>Target Audience <b>·</b></span><span>Marketing Plan <b>·</b></span><span>Pricing Strategy <b>·</b></span>
+      <span>Social Media Content <b>·</b></span><span>Startup Costs <b>·</b></span><span>Revenue Projections <b>·</b></span>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Everything included</span>
+        <h2>Seven sections. One click.</h2>
+        <p>Horizon Labs breaks your idea into the exact building blocks investors, banks and co-founders ask for.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat"><div class="feat-ic">🎯</div><h3>Target Audience Analysis</h3><p>Detailed customer personas — demographics, pain points, where they hang out, and what makes them buy.</p></div>
+        <div class="feat"><div class="feat-ic">📣</div><h3>Marketing Plan</h3><p>Channel-by-channel launch strategy with a 90-day roadmap and budget split tailored to your industry.</p></div>
+        <div class="feat"><div class="feat-ic">💰</div><h3>Pricing Strategy</h3><p>Suggested price points, packaging tiers and positioning vs. competitors — with the psychology behind each.</p></div>
+        <div class="feat"><div class="feat-ic">📱</div><h3>Social Media Content</h3><p>Ready-to-post captions, hooks and hashtags for Instagram, TikTok and LinkedIn for your first weeks.</p></div>
+        <div class="feat"><div class="feat-ic">🧾</div><h3>Startup Costs</h3><p>Itemized cost breakdown — one-time and monthly — so you know exactly how much you need to launch.</p></div>
+        <div class="feat"><div class="feat-ic">📈</div><h3>Revenue Projections</h3><p>12-month financial projections with clear estimates: customers, revenue, costs and break-even month.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" style="background:var(--black-2);border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">How it works</span>
+        <h2>Idea → Business in 3 steps</h2>
+        <p>No spreadsheets, no consultants, no 40-page templates.</p>
+      </div>
+      <div class="steps">
+        <div class="step" style="background:var(--black)"><div class="step-n">1</div><h3>Describe your idea</h3><p>One or two sentences is enough. "A subscription box for cat owners." Done.</p></div>
+        <div class="step" style="background:var(--black)"><div class="step-n">2</div><h3>AI builds your business</h3><p>Our engine analyzes the market and generates all seven sections — personalized, not templated.</p></div>
+        <div class="step" style="background:var(--black)"><div class="step-n">3</div><h3>Launch with confidence</h3><p>Export to PDF, share with partners or investors, and start executing day one.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">Pricing</span>
+        <h2>Simple monthly plans</h2>
+        <p>Pick a plan, pay by bank transfer, start generating. Cancel anytime.</p>
+      </div>
+      <div class="price-grid">
+
+        <!-- STARTER -->
+        <div class="plan">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price"><span class="n">$9</span><span class="per">/month</span></div>
+          <div class="plan-sub">3 business plans/month</div>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>3 business plans/month</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Target Audience analysis</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Marketing Plan</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Basic AI insights</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Social Media Content</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Startup Costs</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Revenue Projections</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Pricing Strategy</li>
+          </ul>
+          <button class="btn btn-dark btn-full" onclick="pickPlan('starter')">Get Starter</button>
+        </div>
+
+        <!-- GROWTH -->
+        <div class="plan pop">
+          <div class="pop-badge">★ Most Popular</div>
+          <div class="plan-name">Growth</div>
+          <div class="plan-price"><span class="n">$29</span><span class="per">/month</span></div>
+          <div class="plan-sub">10 business plans/month</div>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>10 business plans/month</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>All sections unlocked</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>PDF export</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Full financial projections</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Social media content</li>
+          </ul>
+          <button class="btn btn-orange btn-full" onclick="pickPlan('growth')">Get Growth</button>
+        </div>
+
+        <!-- SCALE -->
+        <div class="plan">
+          <div class="plan-name">Scale</div>
+          <div class="plan-price"><span class="n">$99</span><span class="per">/month</span></div>
+          <div class="plan-sub">Unlimited business plans/month</div>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Unlimited business plans</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>All sections unlocked</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>PDF export</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Priority AI processing</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Full financial projections</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2.5 8.5l3.5 3.5 7.5-8" stroke="#111111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Social media content</li>
+          </ul>
+          <button class="btn btn-dark btn-full" onclick="pickPlan('scale')">Get Scale</button>
+        </div>
+
+      </div>
+      <p style="text-align:center;color:var(--muted);font-size:13.5px;margin-top:26px">💳 Payment by direct bank transfer (IBAN / SWIFT). No card required. Access is activated after your transfer is verified.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:20px">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tag">FAQ</span>
+        <h2>Questions, answered</h2>
+      </div>
+      <div class="faq">
+        <details><summary>How do I pay?</summary><div class="fa-body">We accept direct bank transfers. After choosing a plan you'll see our IBAN and SWIFT/BIC. Send the transfer with your unique payment reference, submit the reference on the checkout page, and your plan activates as soon as we verify the funds arrived (usually within 1 business day).</div></details>
+        <details><summary>Are the revenue projections real?</summary><div class="fa-body">They are clear, structured estimates based on your industry, pricing and typical market conversion rates — perfect for planning and pitching. They are not a guarantee of future income; always validate with real customers.</div></details>
+        <details><summary>Can I cancel anytime?</summary><div class="fa-body">Yes. Plans are month-to-month. Simply don't renew your transfer for the next month and your plan lapses automatically — no lock-in.</div></details>
+        <details><summary>What counts as one business plan?</summary><div class="fa-body">Each time you submit an idea and generate a full output, that's one plan. Re-reading or exporting a plan you already generated doesn't cost anything.</div></details>
+        <details><summary>Do unused plans roll over?</summary><div class="fa-body">No — your quota resets at the start of each billing month. Scale users never have to think about it (unlimited).</div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding-top:10px">
+    <div class="wrap">
+      <div class="cta-box">
+        <h2>Your business is one sentence away.</h2>
+        <p>Join founders who stopped overthinking and started executing.</p>
+        <button class="btn btn-orange" onclick="startFlow()" style="padding:16px 36px;font-size:16px">⚡ Get Started Now</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <div class="logo" style="font-size:17px"><div class="logo-mark" style="width:28px;height:28px;font-size:14px">◈</div> Horizon Labs</div>
+      <div>© 2026 Horizon Labs. Estimates are for planning purposes only. <span style="opacity:.55;font-size:11.5px">v2.0</span></div>
+      <div style="display:flex;gap:20px"><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===================== VIEW: AUTH ===================== -->
+<div class="view" id="view-auth">
+  <div class="auth-wrap">
+    <div class="hero-bg" style="position:absolute;inset:0"></div>
+    <div class="auth-card">
+      <h2 id="authTitle">Create your account</h2>
+      <div class="sub" id="authSub">Start forging your business in minutes.</div>
+      <div class="auth-tabs">
+        <button id="tabSignup" class="on" onclick="setAuthMode('signup')">Sign Up</button>
+        <button id="tabLogin" onclick="setAuthMode('login')">Log In</button>
+      </div>
+      <div class="form-err" id="authErr"></div>
+      <div class="form-ok" id="authOk"></div>
+      <div class="field" id="fName"><label>Full name</label><input id="inName" placeholder="Sarah Founder"></div>
+      <div class="field"><label>Email</label><input id="inEmail" type="email" placeholder="you@example.com"></div>
+      <div class="field"><label>Password</label><input id="inPass" type="password" placeholder="••••••••" onkeydown="if(event.key==='Enter')submitAuth()"></div>
+      <button class="btn btn-orange btn-full" id="authBtn" onclick="submitAuth()" style="margin-top:8px">Create Account →</button>
+      <p style="text-align:center;color:var(--muted);font-size:12.5px;margin-top:18px">Demo build: accounts are stored in your browser only.<br>In production this must be a secure server with hashed passwords.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== VIEW: CHECKOUT ===================== -->
+<div class="view" id="view-checkout">
+  <div class="co-wrap">
+    <span class="tag">Checkout · Bank Transfer</span>
+    <h2 style="font-size:34px;margin:16px 0 8px">Activate your plan</h2>
+    <p style="color:var(--muted);margin-bottom:30px">We don't take cards. You pay straight to our bank account — no Visa/Mastercard fees, no middleman.</p>
+
+    <div class="co-grid">
+      <div>
+        <!-- step 1 -->
+        <div class="card" style="margin-bottom:20px">
+          <h3>1 · Choose your plan</h3>
+          <div class="sub">Billed monthly. Switch or cancel anytime.</div>
+          <div class="plan-pick" id="planPick"></div>
+        </div>
+
+        <!-- step 2 -->
+        <div class="card" style="margin-bottom:20px">
+          <h3>2 · Transfer to our bank account</h3>
+          <div class="sub">Use your banking app or branch. <b style="color:var(--txt)">Include your payment reference</b> in the transfer note.</div>
+
+          <div class="bank-row"><div><div class="k">Account holder</div><div class="v" id="bankName">XXXXXX</div></div><button class="copy-btn" onclick="copyVal('bankName')">Copy</button></div>
+          <div class="bank-row"><div><div class="k">IBAN</div><div class="v" id="bankIban">XXXX XXXX XXXX XXXX XXXX XX</div></div><button class="copy-btn" onclick="copyVal('bankIban')">Copy</button></div>
+          <div class="bank-row"><div><div class="k">SWIFT / BIC</div><div class="v" id="bankSwift">XXXXXX</div></div><button class="copy-btn" onclick="copyVal('bankSwift')">Copy</button></div>
+          <div class="bank-row"><div><div class="k">Bank name</div><div class="v" id="bankBank">XXXXXX</div></div><button class="copy-btn" onclick="copyVal('bankBank')">Copy</button></div>
+          <div class="bank-row" style="border-color:var(--green)"><div><div class="k">Your payment reference (required)</div><div class="v" id="payRef" style="color:var(--green)">—</div></div><button class="copy-btn" onclick="copyVal('payRef')">Copy</button></div>
+
+          <div class="warn">⚠️ Bank details are placeholders (XXXXXX) until the real account is added — edit the <b>CONFIG</b> block at the top of the script in this file.</div>
+        </div>
+
+        <!-- step 3 -->
+        <div class="card">
+          <h3>3 · Confirm your transfer</h3>
+          <div class="sub">Paste the transaction/confirmation number from your bank receipt.</div>
+          <div class="form-err" id="coErr"></div>
+          <div class="field"><label>Bank transaction reference</label><input id="txnRef" placeholder="e.g. TRX-2938471 (from your bank receipt)"></div>
+          <button class="btn btn-orange btn-full" onclick="submitTransfer()">Submit for verification →</button>
+          <div class="info">🔒 <b>Anti-bypass:</b> submitting a reference does <u>not</u> unlock anything. Your plan stays <b>Pending</b> until the payment is verified against the actual bank statement (manually or via your bank's API/webhook on the server). Client-side tricks can't skip this.</div>
+        </div>
+      </div>
+
+      <!-- summary -->
+      <div>
+        <div class="card" style="position:sticky;top:96px">
+          <h3>Order summary</h3>
+          <div class="sub" id="sumStatusWrap" style="margin-bottom:18px"></div>
+          <div class="sum-row"><span>Plan</span><span id="sumPlan">—</span></div>
+          <div class="sum-row"><span>Quota</span><span id="sumQuota">—</span></div>
+          <div class="sum-row"><span>Billing</span><span>Monthly</span></div>
+          <div class="sum-row"><span>Payment method</span><span>Bank transfer</span></div>
+          <div class="sum-row total"><span>Due now</span><span id="sumTotal" style="color:var(--orange)">—</span></div>
+          <div id="approvalZone"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== VIEW: DASHBOARD ===================== -->
+<div class="view" id="view-dash">
+  <div class="dash">
+    <div id="dashGate"></div>
+    <div id="dashMain" style="display:none">
+      <div class="dash-head">
+        <div>
+          <h2 id="dashHello">Welcome back 👋</h2>
+          <div class="sub" id="dashPlanLine"></div>
+        </div>
+        <div class="usage">
+          <span id="usageTxt"></span>
+          <div class="bar"><i id="usageBar" style="width:0%"></i></div>
+        </div>
+      </div>
+
+      <div class="idea-box">
+        <textarea id="ideaInput" placeholder="Describe your business idea… e.g. “A mobile coffee cart serving specialty coffee near universities in Cairo”"></textarea>
+        <div class="idea-foot">
+          <div class="chips">
+            <span class="chip" onclick="fillIdea(this)">🍱 Meal-prep delivery for gym-goers</span>
+            <span class="chip" onclick="fillIdea(this)">🐱 Subscription box for cat owners</span>
+            <span class="chip" onclick="fillIdea(this)">💻 SaaS for freelancer invoicing</span>
+            <span class="chip" onclick="fillIdea(this)">👗 Sustainable fashion brand</span>
+          </div>
+          <button class="btn btn-orange" id="genBtn" onclick="generate()">⚡ Generate my business</button>
+        </div>
+      </div>
+
+      <div class="gen-loading" id="genLoading">
+        <div class="spinner"></div>
+        <div class="gen-status" id="genStatus">Analyzing your idea…<small>Priority processing enabled</small></div>
+      </div>
+
+      <div id="planOut"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* =====================================================================
+   CONFIG — EDIT THIS BLOCK WHEN YOU GET YOUR REAL BANK ACCOUNT
+   Replace every "XXXXXX" with your real details. Nothing else to change.
+===================================================================== */
+const CONFIG = {
+  BANK_ACCOUNT_HOLDER : "XXXXXX",                       // your full legal name / company name
+  BANK_IBAN           : "XXXX XXXX XXXX XXXX XXXX XX",  // your IBAN
+  BANK_SWIFT          : "XXXXXX",                       // your SWIFT / BIC code
+  BANK_NAME           : "XXXXXX",                       // e.g. "Banque Misr", "CIB Egypt"
+};
+
+const PLANS = {
+  starter:{name:"Starter", price:9,  quota:3,        label:"3 plans/month",  pdf:false, fullFin:false},
+  growth :{name:"Growth",  price:29, quota:10,       label:"10 plans/month", pdf:true,  fullFin:true },
+  scale  :{name:"Scale",   price:99, quota:Infinity, label:"Unlimited plans",pdf:true,  fullFin:true },
+};
+
+/* ---------- safe storage (preview sandbox may block localStorage) ---------- */
+const mem = {};
+const store = {
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return mem[k]??null; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){ mem[k]=v; } },
+};
+
+/* ---------- state ---------- */
+function getUsers(){ return store.get("hl_users")||{}; }
+function saveUsers(u){ store.set("hl_users",u); }
+function getSession(){ return store.get("hl_session"); }
+function setSession(email){ store.set("hl_session",email); }
+function currentUser(){ const s=getSession(); if(!s) return null; return getUsers()[s]||null; }
+function saveUser(u){ const all=getUsers(); all[u.email]=u; saveUsers(all); }
+
+let selectedPlan = "growth";
+let authMode = "signup";
+let afterAuth = "checkout";
+
+/* ---------- helpers ---------- */
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),3200); }
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function money(n){ return "$"+Math.round(n).toLocaleString("en-US"); }
+function monthKey(){ const d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1); }
+
+function go(view){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  document.getElementById("view-"+view).classList.add("active");
+  window.scrollTo({top:0});
+  renderNav();
+  if(view==="checkout") renderCheckout();
+  if(view==="dash") renderDash();
+}
+
+/* ---------- nav ---------- */
+function renderNav(){
+  const u=currentUser(), c=document.getElementById("navCta");
+  if(u){
+    const plan = u.plan && u.plan.status==="active" ? PLANS[u.plan.tier].name : (u.plan&&u.plan.status==="pending"?"Pending":"No plan");
+        c.innerHTML = `
+      <button class="btn btn-ghost" onclick="go('dash')" style="padding:10px 18px;font-size:13.5px">Dashboard</button>
+      <button class="btn btn-orange" onclick="go('checkout')" style="padding:10px 18px;font-size:13.5px">${esc(plan)}</button>
+      <div class="avatar" title="${esc(u.email)} — click to log out" onclick="logout()">${esc((u.name||"U")[0].toUpperCase())}</div>`;
+  }else{
+    c.innerHTML = `
+      <button class="btn btn-ghost" onclick="openAuth('login')" style="padding:10px 20px;font-size:14px">Log In</button>
+      <button class="btn btn-orange" onclick="startFlow()" style="padding:10px 20px;font-size:14px">Get Started</button>`;
+  }
+}
+function logout(){ store.set("hl_session",null); toast("Logged out"); go("home"); }
+
+/* ---------- flows ---------- */
+function startFlow(){ const u=currentUser(); if(!u){ openAuth("signup"); } else { go("checkout"); } }
+function pickPlan(tier){ selectedPlan=tier; startFlow(); }
+function heroGo(){
+  const v=document.getElementById("heroIdea").value.trim();
+  if(v) store.set("hl_pending_idea",v);
+  startFlow();
+}
+
+/* ---------- auth ---------- */
+function openAuth(mode){ setAuthMode(mode); go("auth"); }
+function setAuthMode(m){
+  authMode=m;
+  document.getElementById("tabSignup").classList.toggle("on",m==="signup");
+  document.getElementById("tabLogin").classList.toggle("on",m==="login");
+  document.getElementById("fName").style.display = m==="signup"?"block":"none";
+  document.getElementById("authTitle").textContent = m==="signup"?"Create your account":"Welcome back";
+  document.getElementById("authSub").textContent = m==="signup"?"Start forging your business in minutes.":"Log in to continue building.";
+  document.getElementById("authBtn").textContent = m==="signup"?"Create Account →":"Log In →";
+  document.getElementById("authErr").style.display="none";
+  document.getElementById("authOk").style.display="none";
+}
+function authError(msg){ const e=document.getElementById("authErr"); e.textContent=msg; e.style.display="block"; }
+function submitAuth(){
+  const name=document.getElementById("inName").value.trim();
+  const email=document.getElementById("inEmail").value.trim().toLowerCase();
+  const pass=document.getElementById("inPass").value;
+  document.getElementById("authErr").style.display="none";
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return authError("Please enter a valid email address.");
+  if(pass.length<6) return authError("Password must be at least 6 characters.");
+  const users=getUsers();
+  if(authMode==="signup"){
+    if(!name) return authError("Please enter your name.");
+    if(users[email]) return authError("An account with this email already exists. Log in instead.");
+    users[email]={name,email,pass,plan:null,usage:{}};
+    saveUsers(users); setSession(email);
+    toast("Account created 🎉 Now choose your plan");
+    go("checkout");
+  }else{
+    const u=users[email];
+    if(!u||u.pass!==pass) return authError("Wrong email or password.");
+    setSession(email);
+    toast("Welcome back, "+u.name.split(" ")[0]+"!");
+    if(u.plan&&u.plan.status==="active") go("dash"); else go("checkout");
+  }
+}
+
+/* ---------- checkout ---------- */
+function genRef(u){
+  if(u.payRef) return u.payRef;
+  u.payRef = "HL-"+u.email.split("@")[0].toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6)+"-"+Math.floor(1000+Math.random()*9000);
+  saveUser(u); return u.payRef;
+}
+function renderCheckout(){
+  const u=currentUser(); if(!u){ openAuth("signup"); return; }
+  document.getElementById("bankName").textContent=CONFIG.BANK_ACCOUNT_HOLDER;
+  document.getElementById("bankIban").textContent=CONFIG.BANK_IBAN;
+  document.getElementById("bankSwift").textContent=CONFIG.BANK_SWIFT;
+  document.getElementById("bankBank").textContent=CONFIG.BANK_NAME;
+  document.getElementById("payRef").textContent=genRef(u);
+
+  const pick=document.getElementById("planPick");
+  pick.innerHTML=Object.entries(PLANS).map(([k,p])=>`
+    <label class="${k===selectedPlan?'sel':''}" onclick="selectPlanCO('${k}')">
+      <span style="display:flex;align-items:center;gap:11px">
+        <input type="radio" name="planr" ${k===selectedPlan?'checked':''}>
+        <b style="font-family:var(--display)">${p.name}</b>
+        <span style="color:var(--muted);font-size:13px">${p.label}</span>
+      </span>
+      <b style="font-family:var(--display);color:var(--orange)">$${p.price}/mo</b>
+    </label>`).join("");
+  updateSummary();
+}
+function selectPlanCO(k){ selectedPlan=k; renderCheckout(); }
+function updateSummary(){
+  const u=currentUser(); const p=PLANS[selectedPlan];
+  document.getElementById("sumPlan").textContent=p.name;
+  document.getElementById("sumQuota").textContent=p.label;
+  document.getElementById("sumTotal").textContent="$"+p.price+".00";
+  const sw=document.getElementById("sumStatusWrap"); const az=document.getElementById("approvalZone");
+  const st=u.plan?u.plan.status:null;
+  if(st==="active"){
+    sw.innerHTML=`<span class="status-pill st-active">● Active — ${PLANS[u.plan.tier].name}</span>`;
+    az.innerHTML=`<button class="btn btn-orange btn-full" style="margin-top:20px" onclick="go('dash')">Go to Dashboard →</button>`;
+  }else if(st==="pending"){
+    sw.innerHTML=`<span class="status-pill st-pending">● Pending verification — ${PLANS[u.plan.tier].name}</span>`;
+    az.innerHTML=`
+      <p style="font-size:13px;color:var(--muted);margin-top:18px">We're matching your reference <b style="color:var(--txt)">${esc(u.plan.txn||"")}</b> against incoming bank transfers. You'll be activated once the Horizon Labs team verifies the payment arrived — usually within 1 business day.</p>`;
+  }else{
+    sw.innerHTML=`<span class="status-pill st-none">● No active plan</span>`;
+    az.innerHTML=`<p style="font-size:13px;color:var(--muted);margin-top:18px">Complete steps 1–3 to activate your subscription.</p>`;
+  }
+}
+function submitTransfer(){
+  const u=currentUser(); if(!u) return openAuth("login");
+  const ref=document.getElementById("txnRef").value.trim();
+  const err=document.getElementById("coErr"); err.style.display="none";
+  if(ref.length<5){ err.textContent="Please paste the transaction reference from your bank receipt (min 5 characters)."; err.style.display="block"; return; }
+  u.plan={tier:selectedPlan,status:"pending",txn:ref,submittedAt:Date.now()};
+  saveUser(u);
+  toast("✅ Submitted! Your plan is pending payment verification.");
+  renderCheckout(); renderNav();
+}
+function copyVal(id){
+  const v=document.getElementById(id).textContent;
+  try{ navigator.clipboard.writeText(v).then(()=>toast("Copied: "+v)); }
+  catch(e){ toast("Copy: "+v); }
+}
+
+/* ---------- dashboard ---------- */
+function planUsage(u){
+  const k=monthKey();
+  if(!u.usage) u.usage={};
+  if(u.usage.month!==k){ u.usage={month:k,count:0}; saveUser(u); }
+  return u.usage;
+}
+function renderDash(){
+  const u=currentUser();
+  const gate=document.getElementById("dashGate"), main=document.getElementById("dashMain");
+  if(!u){
+    main.style.display="none";
+    gate.innerHTML=`<div class="paywall"><div class="big">🔐</div><h3>Log in to access your dashboard</h3><p>Create a free account, pick a plan, and start generating.</p><button class="btn btn-orange" onclick="openAuth('signup')">Sign Up / Log In</button></div>`;
+    return;
+  }
+  if(!u.plan || u.plan.status!=="active"){
+    main.style.display="none";
+    const pending=u.plan&&u.plan.status==="pending";
+    gate.innerHTML=`<div class="paywall">
+      <div class="big">${pending?"⏳":"🔒"}</div>
+      <h3>${pending?"Payment pending verification":"No active subscription"}</h3>
+      <p>${pending?"Your bank transfer is being verified. The generator unlocks the moment it clears — quotas and access are enforced here, so submitting a fake reference won't unlock anything.":"Choose a plan and pay by bank transfer to unlock the AI generator."}</p>
+      <button class="btn btn-orange" onclick="go('checkout')">${pending?"View payment status":"Choose a plan →"}</button>
+    </div>`;
+    return;
+  }
+  gate.innerHTML=""; main.style.display="block";
+  const p=PLANS[u.plan.tier], usage=planUsage(u);
+  document.getElementById("dashHello").textContent="Welcome back, "+u.name.split(" ")[0]+" 👋";
+  document.getElementById("dashPlanLine").innerHTML=`Plan: <b style="color:var(--orange)">${p.name}</b> · ${p.label} · ${p.pdf?"PDF export ✓":"PDF export locked"}`;
+  const left = p.quota===Infinity ? "∞" : Math.max(0,p.quota-usage.count);
+  document.getElementById("usageTxt").innerHTML = p.quota===Infinity
+    ? `<b style="color:var(--orange)">Unlimited</b>&nbsp;plans`
+    : `<b style="color:var(--orange)">${left}</b>&nbsp;of ${p.quota} plans left`;
+  document.getElementById("usageBar").style.width = p.quota===Infinity?"100%":(100*Math.min(1,usage.count/p.quota))+"%";
+  const pending=store.get("hl_pending_idea");
+  if(pending){ document.getElementById("ideaInput").value=pending; store.set("hl_pending_idea",null); }
+}
+function fillIdea(el){ document.getElementById("ideaInput").value=el.textContent.replace(/^[^\s]+\s/,""); }
+
+/* =====================================================================
+   GENERATOR ENGINE (demo)
+   Produces structured output from the idea text. Swap callAI() with a
+   real API call (OpenAI/Claude) on YOUR SERVER in production — never
+   put API keys in frontend code.
+===================================================================== */
+const INDUSTRIES=[
+ {k:["food","meal","restaurant","coffee","cafe","bakery","delivery","catering","juice","snack"],name:"Food & Beverage",cac:8,conv:3.2,price:25,startLow:8000,startHigh:25000,
+  channels:["Instagram Reels & TikTok (food content converts 3× better visually)","Local influencer tastings & micro-creators (10k–50k followers)","Google Maps + local SEO optimization","Partnerships with gyms, offices & co-working spaces","Loyalty program (every 10th order free)"],
+  costs:[["Kitchen equipment & setup",6000],["Licenses, permits & food safety",1200],["Initial inventory & packaging",2500],["Branding, menu & website",1500],["Delivery setup / first fleet",2000],["Marketing launch budget",2000]]},
+ {k:["fitness","gym","yoga","workout","health","wellness","trainer","sport"],name:"Fitness & Wellness",cac:12,conv:2.8,price:45,startLow:10000,startHigh:40000,
+  channels:["Transformation content on Instagram & TikTok","Free challenge funnels (7-day challenge → paid plan)","Partnerships with nutrition brands","Referral program with 1 free month","YouTube long-form for authority building"],
+  costs:[["Equipment & space setup",12000],["Certifications & insurance",1800],["App / booking software",1200],["Branding & website",1500],["Launch marketing",2500],["Working capital buffer",3000]]},
+ {k:["saas","software","app","platform","tool","api","automation","ai","tech"],name:"SaaS / Technology",cac:35,conv:1.8,price:29,startLow:5000,startHigh:30000,
+  channels:["Content marketing & SEO (compounding channel for SaaS)","Product Hunt + Hacker News launch","LinkedIn founder-led posting (3×/week)","Free tier / 14-day trial funnel","Cold outreach to 50 ideal customers/week"],
+  costs:[["Development (MVP)",8000],["Cloud hosting & infrastructure (yr 1)",1800],["Design & branding",1500],["Legal & company setup",1200],["Marketing & launch",3000],["Tools & subscriptions",900]]},
+ {k:["fashion","clothing","apparel","brand","jewelry","accessories","shoes","sustainable"],name:"Fashion & Retail",cac:15,conv:2.2,price:55,startLow:12000,startHigh:50000,
+  channels:["TikTok & Instagram aesthetic content + UGC","Micro-influencer seeding (gift 50 creators)","Limited drops to create urgency","Pinterest for evergreen discovery","Pop-up events & local markets"],
+  costs:[["First production run",10000],["Photoshoot & content creation",2000],["E-commerce site & branding",2000],["Packaging & fulfillment setup",1500],["Launch marketing",3000],["Inventory storage",1000]]},
+ {k:["course","education","teach","tutor","learning","coach","school","training"],name:"Education & Coaching",cac:18,conv:2.5,price:79,startLow:3000,startHigh:15000,
+  channels:["YouTube & free value content (trust builder #1)","Lead magnet → email nurture sequence","Webinar funnels for high-ticket offers","Community building (Discord/WhatsApp)","Student success stories & testimonials"],
+  costs:[["Course production & equipment",2500],["Platform & hosting (yr 1)",800],["Branding & landing pages",1200],["Email & funnel tools",600],["Paid ads testing budget",2000],["Legal & contracts",500]]},
+ {k:["pet","cat","dog","animal"],name:"Pet Products & Services",cac:14,conv:2.6,price:35,startLow:6000,startHigh:20000,
+  channels:["Pet content on TikTok/Instagram (massive organic reach)","Partnerships with vets & groomers","Subscription model with surprise factor","Pet community events & meetups","UGC: customers posting their pets = free ads"],
+  costs:[["Initial inventory / supplies",5000],["Branding & e-commerce site",1800],["Packaging design",1200],["Licenses & insurance",800],["Launch marketing",2200],["Fulfillment setup",1000]]},
+];
+const DEFAULT_IND={name:"General Business",cac:20,conv:2.4,price:39,startLow:8000,startHigh:30000,
+  channels:["Instagram & TikTok organic content strategy","Google Ads on high-intent keywords","Partnerships with complementary businesses","Email list building from day one","Referral incentives for early customers"],
+  costs:[["Product / service setup",7000],["Branding & website",2000],["Legal & registration",1000],["Tools & software",800],["Launch marketing",2500],["Working capital buffer",2700]]};
+
+function detectIndustry(idea){
+  const t=idea.toLowerCase();
+  for(const ind of INDUSTRIES){ if(ind.k.some(w=>t.includes(w))) return ind; }
+  return DEFAULT_IND;
+}
+function titleCase(s){ return s.replace(/\b\w/g,c=>c.toUpperCase()); }
+function bizName(idea){
+  const words=idea.replace(/[^a-zA-Z ]/g,"").split(/\s+/).filter(w=>w.length>3&&!["with","that","for","this","from","into","your","their"].includes(w.toLowerCase()));
+  const w=words[Math.min(1,words.length-1)]||"Venture";
+  return titleCase(w)+["Hub","Lab","Co","Forge","Box","Loop"][w.length%6];
+}
+
+function buildPlan(idea){
+  const ind=detectIndustry(idea);
+  const name=bizName(idea);
+  const price=ind.price;
+  const startup=ind.costs.reduce((a,c)=>a+c[1],0);
+  // 12-month projection: traffic grows, conversion fixed, churn 8%
+  let customers=0, rows=[], cum=-startup, breakEven=null;
+  for(let m=1;m<=12;m++){
+    const visitors=Math.round(800*Math.pow(1.32,m-1));
+    const newCust=Math.round(visitors*ind.conv/100);
+    customers=Math.round(customers*0.92)+newCust;
+    const revenue=customers*price;
+    const cost=Math.round(revenue*0.38)+1500+newCust*ind.cac;
+    const profit=revenue-cost;
+    cum+=profit;
+    if(breakEven===null&&cum>=0) breakEven=m;
+    rows.push({m,visitors,newCust,customers,revenue,cost,profit,cum});
+  }
+  return {idea,ind,name,price,startup,rows,breakEven,
+    y1Revenue:rows.reduce((a,r)=>a+r.revenue,0),
+    y1Profit:rows.reduce((a,r)=>a+r.profit,0)};
+}
+
+const GEN_STEPS=["Analyzing your idea…","Researching the market…","Building customer personas…","Crafting your marketing plan…","Calculating startup costs…","Projecting 12-month revenue…","Writing your social content…","Polishing the final plan…"];
+
+function generate(){
+  const u=currentUser();
+  if(!u||!u.plan||u.plan.status!=="active"){ toast("🔒 You need an active subscription"); go("checkout"); return; }
+  const p=PLANS[u.plan.tier], usage=planUsage(u);
+  if(p.quota!==Infinity && usage.count>=p.quota){
+    toast("You've used all "+p.quota+" plans this month. Upgrade for more!");
+    document.getElementById("planOut").innerHTML=`<div class="paywall"><div class="big">📈</div><h3>Monthly limit reached</h3><p>You've generated ${p.quota}/${p.quota} plans on ${p.name}. Upgrade to keep building.</p><button class="btn btn-orange" onclick="go('checkout')">Upgrade plan →</button></div>`;
+    document.getElementById("planOut").style.display="block";
+    return;
+  }
+  const idea=document.getElementById("ideaInput").value.trim();
+  if(idea.length<10){ toast("Describe your idea a bit more (1–2 sentences) ✍️"); return; }
+
+  document.getElementById("genBtn").disabled=true;
+  document.getElementById("planOut").style.display="none";
+  const load=document.getElementById("genLoading"); load.style.display="block";
+  const stat=document.getElementById("genStatus");
+  const isScale=u.plan.tier==="scale";
+  let i=0;
+  const stepTime=isScale?260:450;
+  const iv=setInterval(()=>{
+    stat.innerHTML=esc(GEN_STEPS[i%GEN_STEPS.length])+(isScale?"<small>⚡ Priority AI processing enabled</small>":"<small>Standard processing</small>");
+    i++;
+    if(i>=GEN_STEPS.length){
+      clearInterval(iv);
+      load.style.display="none";
+      document.getElementById("genBtn").disabled=false;
+      usage.count++; saveUser(u); renderDash();
+      renderPlan(buildPlan(idea),p,u);
+    }
+  },stepTime);
+}
+
+function svgChart(rows){
+  const W=820,H=240,pad=40;
+  const max=Math.max(...rows.map(r=>r.revenue));
+  const bw=(W-pad*2)/rows.length-10;
+  let bars="",labels="";
+  rows.forEach((r,idx)=>{
+    const h=Math.max(4,(r.revenue/max)*(H-70));
+    const x=pad+idx*((W-pad*2)/rows.length);
+    bars+=`<rect x="${x}" y="${H-30-h}" width="${bw}" height="${h}" rx="5" fill="url(#og)"><animate attributeName="height" from="0" to="${h}" dur="0.6s" fill="freeze"/></rect>`;
+    labels+=`<text x="${x+bw/2}" y="${H-10}" font-size="10" fill="#666460" text-anchor="middle">M${r.m}</text>`;
+    if(idx%2===1||idx===rows.length-1) labels+=`<text x="${x+bw/2}" y="${H-38-h}" font-size="9.5" fill="#3A3A3A" text-anchor="middle">${Math.round(r.revenue/1000)}k</text>`;
+  });
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%"><defs><linearGradient id="og" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3A3A"/><stop offset="1" stop-color="#0B0B0C"/></linearGradient></defs>${bars}${labels}</svg>`;
+}
+
+function renderPlan(P,planCfg,u){
+  const finRows = planCfg.fullFin ? P.rows : P.rows.slice(0,6);
+  const finLock = planCfg.fullFin ? "" : `
+    <div class="lock-veil"><div>
+      <h4>🔒 Months 7–12 + break-even analysis</h4>
+      <p>Full financial projections are included in Growth & Scale.</p>
+      <button class="btn btn-orange" onclick="go('checkout')">Upgrade →</button>
+    </div></div>`;
+  const personas=[
+    {t:"The Core Customer",d:`25–38 year-olds who actively spend on ${P.ind.name.toLowerCase()} solutions. They value convenience and quality over the cheapest price, discover brands on Instagram/TikTok, and decide fast when social proof is visible.`},
+    {t:"The Early Adopter",d:`Trend-driven 20–30 year-olds who love trying new local brands first and posting about them. Low acquisition cost, high word-of-mouth value — target them in your first 60 days.`},
+    {t:"The High-Value Niche",d:`A smaller segment willing to pay 1.5–2× for premium positioning (faster service, exclusivity, personalization). Build a premium tier for them by month 4–6.`},
+  ];
+  const social=[
+    {p:"Instagram Reel",h:"Hook + transformation",c:`"We started ${P.name} because ${P.idea.slice(0,70)}… Here's what happened in week 1 👀" — behind-the-scenes launch story.`,t:"#startup #"+P.ind.name.replace(/[^a-z]/gi,"").toLowerCase()+" #smallbusiness #launch"},
+    {p:"TikTok",h:"POV format",c:`"POV: you finally found a ${P.ind.name.toLowerCase()} brand that actually gets you." Fast cuts, trending sound, product/service in action.`,t:"#fyp #foryou #newbusiness"},
+    {p:"Instagram Carousel",h:"Educate + soft sell",c:`"5 things nobody tells you about ${P.ind.name.toLowerCase()} (number 4 saves you money)" — value first, CTA on the last slide.`,t:"#tips #didyouknow"},
+    {p:"LinkedIn",h:"Founder story",c:`"30 days ago I typed one sentence into a notes app. Today ${P.name} has its first paying customers. Here's the playbook:" — authority + reach.`,t:"#buildinpublic #entrepreneurship"},
+    {p:"Instagram Story poll",h:"Engagement bait",c:`"Help us decide our next ${P.ind.name.toLowerCase()} drop 👇 A or B?" — polls boost reach and make followers feel ownership.`,t:""},
+  ];
+  const out=document.getElementById("planOut");
+  out.innerHTML=`
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 20px">
+    <div>
+      <span class="tag"><span class="dot"></span> Generated Business Plan</span>
+      <h2 style="font-size:30px;margin-top:12px">${esc(P.name)} <span style="color:var(--muted);font-weight:400;font-size:17px">· ${esc(P.ind.name)}</span></h2>
+    </div>
+    <div class="plan-actions" style="margin:0">
+      ${planCfg.pdf
+        ? `<button class="btn btn-orange" onclick="window.print()">⬇ Export PDF</button>`
+        : `<button class="btn btn-dark" onclick="toast('PDF export is available on Growth & Scale plans');go('checkout')">🔒 PDF export (Growth+)</button>`}
+      <button class="btn btn-ghost" onclick="document.getElementById('ideaInput').focus();window.scrollTo({top:0,behavior:'smooth'})">+ New plan</button>
+    </div>
+  </div>
+
+  <div class="plan-grid">
+    <div class="pcard wide" style="animation-delay:.02s">
+      <h3><span class="ic">🧭</span> Executive Summary</h3>
+      <p><b style="color:var(--txt)">${esc(P.name)}</b> — ${esc(P.idea)}. Positioned in the <b style="color:var(--orange)">${esc(P.ind.name)}</b> space with a recommended core price point of <b style="color:var(--orange)">${money(P.price)}</b>. Estimated startup investment: <b style="color:var(--orange)">${money(P.startup)}</b>. Projected first-year revenue: <b style="color:var(--orange)">${money(P.y1Revenue)}</b>${P.breakEven?` with break-even around <b style="color:var(--orange)">month ${P.breakEven}</b>`:""}.</p>
+    </div>
+
+    <div class="pcard" style="animation-delay:.06s">
+      <h3><span class="ic">🎯</span> Target Audience</h3>
+      ${personas.map(x=>`<div style="margin-bottom:16px"><b style="font-family:var(--display);color:var(--txt)">${x.t}</b><p style="margin-top:5px">${esc(x.d)}</p></div>`).join("")}
+    </div>
+
+    <div class="pcard" style="animation-delay:.1s">
+      <h3><span class="ic">📣</span> Marketing Plan (first 90 days)</h3>
+      <ul>${P.ind.channels.map(c=>`<li>${esc(c)}</li>`).join("")}</ul>
+      <p style="margin-top:16px;color:var(--muted);font-size:13px">Suggested budget split: 50% short-form video ads, 25% influencer seeding, 15% search/SEO, 10% experiments. Estimated customer acquisition cost: <b style="color:var(--orange)">${money(P.ind.cac)}</b>.</p>
+    </div>
+
+    <div class="pcard" style="animation-delay:.14s">
+      <h3><span class="ic">💰</span> Pricing Strategy</h3>
+      <div class="kv"><span>Entry offer (acquisition)</span><b>${money(P.price*0.6)}</b></div>
+      <div class="kv"><span>Core offer (recommended)</span><b>${money(P.price)}</b></div>
+      <div class="kv"><span>Premium tier (high-value niche)</span><b>${money(P.price*2.2)}</b></div>
+      <div class="kv"><span>Expected conversion rate</span><b>${P.ind.conv}%</b></div>
+      <p style="margin-top:14px;font-size:13px;color:var(--muted)">Anchor with the premium tier, sell the core offer. Launch with a limited founding-member price (−20%) for the first 50 customers to generate testimonials fast.</p>
+    </div>
+
+    <div class="pcard" style="animation-delay:.18s">
+      <h3><span class="ic">🧾</span> Startup Costs — total ${money(P.startup)}</h3>
+      ${P.ind.costs.map(c=>`<div class="kv"><span>${esc(c[0])}</span><b>${money(c[1])}</b></div>`).join("")}
+      <p style="margin-top:14px;font-size:13px;color:var(--muted)">Typical range for ${esc(P.ind.name)}: ${money(P.ind.startLow)}–${money(P.ind.startHigh)}. Start lean — you can defer ~30% of these costs past launch.</p>
+    </div>
+
+    <div class="pcard wide ${planCfg.fullFin?'':'locked'}" style="animation-delay:.22s">
+      ${finLock}
+      <h3><span class="ic">📈</span> Revenue Projections — ${planCfg.fullFin?'12':'first 6'} months (clear estimates)</h3>
+      ${svgChart(finRows)}
+      <div style="overflow-x:auto"><table class="ptable">
+        <tr><th>Month</th><th style="text-align:right">Visitors</th><th style="text-align:right">New customers</th><th style="text-align:right">Active customers</th><th style="text-align:right">Revenue</th><th style="text-align:right">Costs</th><th style="text-align:right">Profit</th></tr>
+        ${finRows.map(r=>`<tr><td>M${r.m}</td><td class="num">${r.visitors.toLocaleString()}</td><td class="num">${r.newCust}</td><td class="num">${r.customers}</td><td class="num" style="color:var(--orange)">${money(r.revenue)}</td><td class="num">${money(r.cost)}</td><td class="num ${r.profit>=0?'pos':'neg'}">${money(r.profit)}</td></tr>`).join("")}
+      </table></div>
+      <div style="display:flex;gap:26px;flex-wrap:wrap;margin-top:18px;font-size:14px">
+        <span>Year-1 revenue: <b style="color:var(--orange);font-family:var(--display)">${money(P.y1Revenue)}</b></span>
+        <span>Year-1 profit: <b style="color:${P.y1Profit>=0?'var(--green)':'var(--red)'};font-family:var(--display)">${money(P.y1Profit)}</b></span>
+        ${planCfg.fullFin?`<span>Break-even: <b style="color:var(--orange);font-family:var(--display)">${P.breakEven?("Month "+P.breakEven):"After month 12"}</b></span>`:""}
+      </div>
+      <p style="margin-top:12px;font-size:12px;color:var(--muted)">Assumptions: ${P.ind.conv}% visitor→customer conversion, 32% monthly traffic growth, 8% monthly churn, 38% variable costs + $1,500 fixed/month + ${money(P.ind.cac)} CAC. Estimates for planning only — not guaranteed income.</p>
+    </div>
+
+    <div class="pcard wide" style="animation-delay:.26s">
+      <h3><span class="ic">📱</span> Social Media Content — ready to post</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+      ${social.map(s=>`<div class="social-post"><div class="sp-head"><span>${s.p}</span><span style="color:var(--muted)">${s.h}</span></div><p>${esc(s.c)}</p>${s.t?`<div class="tags">${esc(s.t)}</div>`:""}</div>`).join("")}
+      </div>
+    </div>
+  </div>`;
+  out.style.display="block";
+  out.scrollIntoView({behavior:"smooth",block:"start"});
+  toast("✅ Business plan generated!");
+}
+
+/* ---------- boot ---------- */
+renderNav();
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>

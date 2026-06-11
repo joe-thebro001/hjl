@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horizon Labs — Admin Panel</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"FK Grotesk";src:url("FKGrotesk-Regular.woff2") format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"FK Grotesk";src:url("FKGrotesk-Bold.woff2") format("woff2");font-weight:600 800;font-display:swap}
+@font-face{font-family:"Open Sauce One";src:url("OpenSauceOne-Regular.woff2") format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Open Sauce One";src:url("OpenSauceOne-Bold.woff2") format("woff2");font-weight:600 800;font-display:swap}
+
+:root{
+  --bg:#FFFFFF; --bg2:#F7F7F6; --bg3:#EDEDEB;
+  --line:rgba(0,0,0,.10);
+  --txt:#0B0B0C; --muted:#666460;
+  --green:#168A55; --red:#C42B2B; --yellow:#8A6400;
+  --display:"FK Grotesk","Space Grotesk",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --body:"Open Sauce One","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:var(--body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.15}
+button{font-family:var(--body);cursor:pointer;border:none;background:none;color:inherit}
+input{font-family:var(--body)}
+::selection{background:#111;color:#fff}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1180px;margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:19px}
+.logo-mark{width:32px;height:32px;border-radius:9px;background:#111;display:grid;place-items:center;color:#fff;font-size:16px;font-weight:800}
+.adm-badge{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:#111;color:#fff;padding:5px 11px;border-radius:99px;margin-left:8px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;border-radius:12px;padding:12px 22px;transition:.22s}
+.btn-dark{background:#111;color:#fff}
+.btn-dark:hover{background:#333;transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--line)}
+.btn-ghost:hover{border-color:#111}
+.btn-full{width:100%}
+
+/* login gate */
+.gate{min-height:calc(100vh - 66px);display:grid;place-items:center;padding:40px 20px;
+  background:radial-gradient(620px 380px at 50% 0%,rgba(0,0,0,.05),transparent 70%)}
+.gate-card{width:100%;max-width:400px;background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:38px 34px;animation:fadeUp .4s;box-shadow:0 22px 60px rgba(0,0,0,.10)}
+.gate-card h2{font-size:24px;margin-bottom:6px}
+.gate-card .sub{color:var(--muted);font-size:13.5px;margin-bottom:24px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12.5px;font-weight:700;margin-bottom:7px}
+.field input{width:100%;background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px 15px;font-size:15px;outline:none;transition:.2s;color:var(--txt)}
+.field input:focus{border-color:#111;box-shadow:0 0 0 4px rgba(0,0,0,.07)}
+.err{display:none;background:rgba(196,43,43,.07);border:1px solid rgba(196,43,43,.3);color:#A52A2A;padding:11px 14px;border-radius:11px;font-size:13px;margin-bottom:14px}
+
+/* dashboard */
+.dash{padding:36px 0 70px;display:none}
+.dash-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:26px}
+.dash-head h1{font-size:30px}
+.dash-head .sub{color:var(--muted);font-size:14px;margin-top:5px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:20px 22px;animation:fadeUp .4s both}
+.stat .n{font-family:var(--display);font-weight:700;font-size:30px}
+.stat .l{color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:26px;margin-bottom:20px;animation:fadeUp .45s both}
+.card h3{font-size:18px;margin-bottom:5px}
+.card .sub{color:var(--muted);font-size:13.5px;margin-bottom:18px}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{font-family:var(--display);text-align:left;color:var(--muted);font-weight:600;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border:none}
+.mono{font-family:var(--display);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:6px 12px;border-radius:99px;white-space:nowrap}
+.p-active{background:rgba(22,138,85,.08);border:1px solid rgba(22,138,85,.35);color:var(--green)}
+.p-pending{background:rgba(138,100,0,.08);border:1px solid rgba(138,100,0,.35);color:var(--yellow)}
+.p-none{background:rgba(196,43,43,.06);border:1px solid rgba(196,43,43,.3);color:var(--red)}
+.acts{display:flex;gap:8px}
+.b-ok{background:var(--green);color:#fff;padding:9px 16px;font-size:13px;border-radius:10px;font-weight:700;transition:.2s;white-space:nowrap}
+.b-ok:hover{background:#0F6B41;transform:translateY(-1px)}
+.b-no{border:1px solid rgba(196,43,43,.4);color:var(--red);padding:9px 16px;font-size:13px;border-radius:10px;font-weight:700;transition:.2s;white-space:nowrap}
+.b-no:hover{background:var(--red);color:#fff}
+.b-rev{border:1px solid var(--line);color:var(--muted);padding:8px 14px;font-size:12.5px;border-radius:10px;font-weight:700;transition:.2s;white-space:nowrap}
+.b-rev:hover{border-color:var(--red);color:var(--red)}
+.empty{text-align:center;color:var(--muted);padding:32px 20px;font-size:14px}
+
+.info{background:rgba(0,0,0,.035);border:1px solid rgba(0,0,0,.2);color:#3A3A3A;border-radius:13px;padding:14px 16px;font-size:13px;margin-top:6px}
+.warn{background:rgba(255,197,61,.14);border:1px solid rgba(160,120,0,.35);color:#7A5A00;border-radius:13px;padding:14px 16px;font-size:13px;margin-bottom:20px}
+
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:#111;color:#fff;padding:13px 22px;border-radius:13px;font-size:14px;font-weight:600;z-index:100;opacity:0;transition:.3s;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="logo"><div class="logo-mark">◈</div> Horizon Labs <span class="adm-badge">Admin</span> <span style="opacity:.45;font-size:11px;font-weight:400">v2.0</span></div>
+    <div style="display:flex;gap:10px">
+      <a class="btn btn-ghost" href="index.html" style="text-decoration:none;padding:9px 16px;font-size:13px">← Main site</a>
+      <button class="btn btn-ghost" id="lockBtn" onclick="lock()" style="display:none;padding:9px 16px;font-size:13px">🔒 Lock</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ LOGIN GATE ============ -->
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <h2>🛡 Admin access</h2>
+    <div class="sub">This panel is for the Horizon Labs owner only.</div>
+    <div class="err" id="gateErr"></div>
+    <div class="field">
+      <label>Admin password</label>
+      <input type="password" id="pw" placeholder="••••••••" onkeydown="if(event.key==='Enter')unlock()">
+    </div>
+    <button class="btn btn-dark btn-full" onclick="unlock()">Unlock panel →</button>
+    <p style="color:var(--muted);font-size:12px;margin-top:16px;text-align:center">Set your password in the CONFIG block inside this file.<br>For real protection, deploy with a backend — never rely on client-side passwords alone.</p>
+  </div>
+</div>
+
+<!-- ============ DASHBOARD ============ -->
+<div class="dash" id="dash">
+  <div class="wrap">
+    <div class="dash-head">
+      <div>
+        <h1>Payments & Subscribers</h1>
+        <div class="sub">Approve a plan only after the transfer shows up in your real bank statement.</div>
+      </div>
+      <button class="btn btn-ghost" onclick="render()" style="padding:10px 18px;font-size:13.5px">↻ Refresh</button>
+    </div>
+
+    <div class="warn" id="storageWarn" style="display:none">⚠️ This demo reads users from this browser's storage. It only shows accounts created <b>in this same browser</b> on the main site (open <b>index.html</b> here, sign up as a test customer, then refresh this page). With a real backend, you'd see all customers from anywhere.</div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="card">
+      <h3>⏳ Pending payments — action needed</h3>
+      <div class="sub">Workflow: open your bank app → find the incoming transfer → match the <b>payment reference</b> + amount → Approve.</div>
+      <div class="tbl-wrap" id="pending"></div>
+    </div>
+
+    <div class="card">
+      <h3>✅ Active subscribers</h3>
+      <div class="sub">Paying customers. Revoke when a monthly renewal transfer doesn't arrive.</div>
+      <div class="tbl-wrap" id="active"></div>
+    </div>
+
+    <div class="card">
+      <h3>👥 All users</h3>
+      <div class="sub">Everyone who created an account on the main site.</div>
+      <div class="tbl-wrap" id="users"></div>
+    </div>
+
+    <div class="info">🔒 <b>Security note:</b> a password in an HTML file stops casual visitors, not determined ones. Before going live: host this file at a secret URL at minimum, and ideally move approval logic to a server where the subscription status lives in a database only you can write to.</div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* =====================================================================
+   CONFIG — change the password before sharing/deploying anything!
+===================================================================== */
+const CONFIG = {
+  ADMIN_PASSWORD: "190415",   // ← your admin password
+};
+
+const PLANS = {
+  starter:{name:"Starter", price:9,  quota:3,        label:"3 plans/mo"},
+  growth :{name:"Growth",  price:29, quota:10,       label:"10 plans/mo"},
+  scale  :{name:"Scale",   price:99, quota:Infinity, label:"Unlimited"},
+};
+
+/* same storage keys as the main site (index.html) */
+const mem={};
+const store={
+  get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return mem[k]??null; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){ mem[k]=v; } },
+  works(){ try{ localStorage.setItem("__t","1"); localStorage.removeItem("__t"); return true; }catch(e){ return false; } },
+};
+function getUsers(){ return store.get("hl_users")||{}; }
+function saveUsers(u){ store.set("hl_users",u); }
+
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function money(n){ return "$"+Math.round(n).toLocaleString("en-US"); }
+function monthKey(){ const d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1); }
+function fmtDate(ts){ if(!ts) return "—"; const d=new Date(ts); return d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}); }
+function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("show"),3000); }
+
+/* ---------- gate ---------- */
+function unlock(){
+  const pw=document.getElementById("pw").value;
+  const err=document.getElementById("gateErr");
+  if(CONFIG.ADMIN_PASSWORD==="XXXXXX"){
+    // placeholder mode: warn but allow entry so you can test the panel
+    if(pw!=="XXXXXX" && pw!==""){ err.textContent="Password is still the placeholder — type XXXXXX or leave empty while testing, and set a real one in CONFIG."; err.style.display="block"; return; }
+    toast("⚠️ Using placeholder password — set a real one in CONFIG before going live");
+  } else if(pw!==CONFIG.ADMIN_PASSWORD){
+    err.textContent="Wrong password."; err.style.display="block"; return;
+  }
+  sessionStorage.setItem("hl_admin","1");
+  show();
+}
+function lock(){ sessionStorage.removeItem("hl_admin"); location.reload(); }
+function show(){
+  document.getElementById("gate").style.display="none";
+  document.getElementById("dash").style.display="block";
+  document.getElementById("lockBtn").style.display="inline-flex";
+  document.getElementById("storageWarn").style.display = store.works() ? "none" : "block";
+  if(store.works() && Object.keys(getUsers()).length===0) document.getElementById("storageWarn").style.display="block";
+  render();
+}
+
+/* ---------- render ---------- */
+function render(){
+  const users=Object.values(getUsers());
+  const pending=users.filter(x=>x.plan&&x.plan.status==="pending");
+  const active =users.filter(x=>x.plan&&x.plan.status==="active");
+  const mrr=active.reduce((a,x)=>a+PLANS[x.plan.tier].price,0);
+
+  document.getElementById("stats").innerHTML=`
+    <div class="stat"><div class="n">${users.length}</div><div class="l">Total users</div></div>
+    <div class="stat"><div class="n" style="color:${pending.length?'var(--yellow)':'inherit'}">${pending.length}</div><div class="l">Pending approval</div></div>
+    <div class="stat"><div class="n" style="color:var(--green)">${active.length}</div><div class="l">Active subscribers</div></div>
+    <div class="stat"><div class="n">${money(mrr)}</div><div class="l">Monthly revenue (MRR)</div></div>`;
+
+  document.getElementById("pending").innerHTML = pending.length ? `
+    <table>
+      <tr><th>User</th><th>Plan</th><th>Amount due</th><th>Payment ref</th><th>Bank txn ref</th><th>Submitted</th><th>Action</th></tr>
+      ${pending.map(x=>`<tr>
+        <td><b>${esc(x.name)}</b><br><span style="color:var(--muted);font-size:12.5px">${esc(x.email)}</span></td>
+        <td class="mono">${PLANS[x.plan.tier].name}</td>
+        <td class="mono">$${PLANS[x.plan.tier].price}.00</td>
+        <td class="mono" style="color:var(--green)">${esc(x.payRef||"—")}</td>
+        <td class="mono">${esc(x.plan.txn||"—")}</td>
+        <td style="color:var(--muted);font-size:13px">${fmtDate(x.plan.submittedAt)}</td>
+        <td><div class="acts">
+          <button class="b-ok" onclick="approve('${esc(x.email)}')">✓ Approve</button>
+          <button class="b-no" onclick="reject('${esc(x.email)}')">✕ Reject</button>
+        </div></td>
+      </tr>`).join("")}
+    </table>` : `<div class="empty">🎉 No pending payments — you're all caught up.</div>`;
+
+  document.getElementById("active").innerHTML = active.length ? `
+    <table>
+      <tr><th>User</th><th>Plan</th><th>$/month</th><th>Usage this month</th><th>Activated</th><th>Action</th></tr>
+      ${active.map(x=>{const p=PLANS[x.plan.tier];const used=(x.usage&&x.usage.month===monthKey())?x.usage.count:0;return `<tr>
+        <td><b>${esc(x.name)}</b><br><span style="color:var(--muted);font-size:12.5px">${esc(x.email)}</span></td>
+        <td class="mono">${p.name}</td>
+        <td class="mono">$${p.price}</td>
+        <td class="mono">${used} / ${p.quota===Infinity?"∞":p.quota}</td>
+        <td style="color:var(--muted);font-size:13px">${fmtDate(x.plan.activatedAt)}</td>
+        <td><button class="b-rev" onclick="revoke('${esc(x.email)}')">Revoke access</button></td>
+      </tr>`}).join("")}
+    </table>` : `<div class="empty">No active subscribers yet.</div>`;
+
+  const all=Object.values(getUsers());
+  document.getElementById("users").innerHTML = all.length ? `
+    <table>
+      <tr><th>User</th><th>Status</th><th>Payment ref</th></tr>
+      ${all.map(x=>{
+        const st=!x.plan?'<span class="pill p-none">No plan</span>':x.plan.status==="active"?'<span class="pill p-active">Active · '+PLANS[x.plan.tier].name+'</span>':'<span class="pill p-pending">Pending · '+PLANS[x.plan.tier].name+'</span>';
+        return `<tr>
+        <td><b>${esc(x.name)}</b><br><span style="color:var(--muted);font-size:12.5px">${esc(x.email)}</span></td>
+        <td>${st}</td>
+        <td class="mono">${esc(x.payRef||"—")}</td>
+      </tr>`}).join("")}
+    </table>` : `<div class="empty">No users yet. Sign up on the main site (index.html) in this browser, then hit ↻ Refresh.</div>`;
+}
+
+/* ---------- actions ---------- */
+function approve(email){
+  const all=getUsers(); const x=all[email]; if(!x||!x.plan) return;
+  const p=PLANS[x.plan.tier];
+  if(!confirm("Approve "+x.name+" ("+email+") for "+p.name+"?\n\nOnly do this AFTER confirming $"+p.price+" arrived in your bank account with reference "+(x.payRef||"—")+".")) return;
+  x.plan.status="active"; x.plan.activatedAt=Date.now();
+  if(!x.usage||x.usage.month!==monthKey()) x.usage={month:monthKey(),count:0};
+  saveUsers(all);
+  toast("✅ "+x.name+" is now active on "+p.name);
+  render();
+}
+function reject(email){
+  const all=getUsers(); const x=all[email]; if(!x||!x.plan) return;
+  if(!confirm("Reject this payment from "+x.name+"? They'll need to resubmit.")) return;
+  x.plan=null; saveUsers(all);
+  toast("Payment rejected.");
+  render();
+}
+function revoke(email){
+  const all=getUsers(); const x=all[email]; if(!x||!x.plan) return;
+  if(!confirm("Revoke access for "+x.name+"? Use this when a monthly renewal doesn't arrive.")) return;
+  x.plan=null; saveUsers(all);
+  toast("Access revoked for "+x.name);
+  render();
+}
+
+/* ---------- boot ---------- */
+if(sessionStorage.getItem("hl_admin")==="1") show();
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
